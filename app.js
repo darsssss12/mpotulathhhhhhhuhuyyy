@@ -133,7 +133,7 @@ function loadLevel(lvl) {
             btn.innerHTML = '<span>Kirim Kode</span>';
             btn.onclick = () => {
                 const val = input.value.toLowerCase().trim();
-                if (val.includes('mpot') || val.includes('shafira') || val.includes('fira') || val.includes('sapira')) {
+                if (val.includes('mpot') || val.includes('mpotkuh') || val.includes('ay') || val.includes('daris')) {
                     showToast('Kode Diterima! Identitas Terverifikasi.');
                     nextLevel();
                 } else {
@@ -207,7 +207,7 @@ function loadLevel(lvl) {
         // --- LEVEL 3: PUZZLE COUNTER ANGKA (TEBAK TANGGAL) ---
         // --- LEVEL 3: GAME MENEMBAK HATI (SINKRONISASI TANGGAL) ---
         else if (lvl === 3) {
-            createHeader('Level 3: Penembak Memori Waktu 🎯', 'Tembak atau klik objek HATI yang membawa angka tanggal pertama kali kita memulai obrolan panjang tanpa henti (Angka 20)! Jangan sampai salah tembak!');
+            createHeader('Level 3: Penembak Memori Waktu 🎯', 'Tembak atau klik objek HATI yang membawa angka  (Angka 20)! Jangan sampai salah tembak!');
 
             const stage = document.createElement('div');
             stage.className = 'game-catch-stage';
