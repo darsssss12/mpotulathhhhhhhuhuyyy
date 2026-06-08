@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Untuk Mpot — dari Daris 🌸</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <canvas id="bgCanvas"></canvas>
+    <canvas id="fireworksCanvas"></canvas>
+    <div id="petalContainer"></div>
+
+    <div id="toast" class="toast"></div>
+
+    <section id="introScreen" class="screen active">
+        <div class="intro-content">
+            <div class="flower-container" id="flowerIntro">
+                <svg viewBox="0 0 200 200" class="svg-flower" id="bloomFlower">
+                    <g id="petalGroup" transform="translate(100,100)">
+                        <ellipse class="petal p1" cx="0" cy="-45" rx="25" ry="45" />
+                        <ellipse class="petal p2" cx="0" cy="-45" rx="25" ry="45" transform="rotate(72)" />
+                        <ellipse class="petal p3" cx="0" cy="-45" rx="25" ry="45" transform="rotate(144)" />
+                        <ellipse class="petal p4" cx="0" cy="-45" rx="25" ry="45" transform="rotate(216)" />
+                        <ellipse class="petal p5" cx="0" cy="-45" rx="25" ry="45" transform="rotate(288)" />
+                        <circle cx="0" cy="0" r="18" class="flower-core" />
+                    </g>
+                </svg>
+            </div>
+            <h1 class="intro-title">Arsip Rahasia</h1>
+            <p class="intro-subtitle">Sebuah ruang kecil berbentuk permainan interaktif yang dibuat khusus untuk menguji ingatan dan kedekatan kita.</p>
+            <button class="btn-primary" id="startBtn">
+                <span>Mulai Game</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+        </div>
+    </section>
+
+    <section id="gameScreen" class="screen">
+        <div class="game-container">
+            <div class="game-header">
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <span class="progress-label" id="progressLabel">Misi 0% Selesai</span>
+                </div>
+            </div>
+            <div id="gameInner" class="game-inner">
+                </div>
+        </div>
+    </section>
+
+    <section id="archiveScreen" class="screen">
+        <div class="archive-bg-flowers"></div>
+        <div class="archive-container">
+            <header class="archive-header">
+                <span class="archive-badge">🏆 LEVEL MAX COMPLETE</span>
+                <h2>Arsip Memori & Rasa</h2>
+                <p>Selamat! Kamu berhasil menaklukkan semua tantangan game. Segel telah terbuka, silakan baca berkas rahasia di bawah ini.</p>
+            </header>
+
+            <div class="archive-menu">
+                <button class="menu-item" onclick="openSheet('awal')">
+                    <span class="menu-icon">🌱</span>
+                    <span class="menu-text">
+                        <strong>Babak Awal — Bagaimana Ini Dimulai</strong>
+                        <small>Catatan kecil tentang impresi pertama dan hari-hari awal</small>
+                    </span>
+                    <svg class="menu-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+                </button>
+
+                <button class="menu-item" onclick="openSheet('halKecil')">
+                    <span class="menu-icon">✨</span>
+                    <span class="menu-text">
+                        <strong>Hal-Hal Kecil Yang Menetap</strong>
+                        <small>Tentang tawa membekas, kebiasaanmu, dan detail yang kusimpan</small>
+                    </span>
+                    <svg class="menu-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+                </button>
+
+                <button class="menu-item" onclick="openSheet('badai')">
+                    <span class="menu-icon">🌊</span>
+                    <span class="menu-text">
+                        <strong>Tentang Jeda dan Riak-Riak Kecil</strong>
+                        <small>Sisi jujur dari apa yang pernah terasa berat di antara kita</small>
+                    </span>
+                    <svg class="menu-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+                </button>
+
+                <button class="menu-item" onclick="openSheet('terimaKasih')">
+                    <span class="menu-icon">💐</span>
+                    <span class="menu-text">
+                        <strong>Rasa Syukur Paling Sederhana</strong>
+                        <small>Sebuah apresiasi besar karena kamu telah bersedia bertahan</small>
+                    </span>
+                    <svg class="menu-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+                </button>
+
+                <button class="menu-item menu-special" onclick="openSheet('surat')">
+                    <span class="menu-icon">🕊️</span>
+                    <span class="menu-text">
+                        <strong>Surat Terakhir — Untuk Dibuka Sendiri</strong>
+                        <small>Pesan inti yang paling penting ada di sini</small>
+                    </span>
+                    <svg class="menu-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <div id="sheetOverlay" class="sheet-overlay">
+        <div class="bottom-sheet" id="bottomSheet">
+            <div class="sheet-bar"></div>
+            <button class="sheet-close" id="closeSheet">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+            </button>
+            <div class="sheet-body" id="sheetBody"></div>
+        </div>
+    </div>
+
+    <audio id="bgMusic" src="lagu.mp3" loop></audio>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
